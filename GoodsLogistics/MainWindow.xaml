@@ -1,4 +1,5 @@
 <Window x:Class="GoodsLogistics.MainWindow"
+        Loaded="MainWindow_Loaded"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:SortingAggregator.ViewModels"
@@ -186,13 +187,6 @@
             </TabItem>
 
             <!-- Вкладка 3 -->
-            <TabItem Header="Логические функции">
-                <TabItem.DataContext>
-                    <vm:LogicFunctionsViewModel/>
-                </TabItem.DataContext>
-                <View:LogicFunctionsView/>
-            </TabItem>
-
             <TabItem Header="Циклы: Инварианты">
                 <TabItem.DataContext>
                     <vm:CycleViewModel/>
