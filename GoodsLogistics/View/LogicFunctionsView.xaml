@@ -102,7 +102,7 @@
                             <Button Content="Разобрать и вычислить"
                                     Command="{Binding FormulaCommand}"
                                     Style="{StaticResource ActionButtonStyle}"/>
-                            <Button Content="Пример: A -&gt; B"
+                            <Button Content="Пресет № 2: (A | B) -&gt; C"
                                     Command="{Binding PresetImplicationCommand}"
                                     Style="{StaticResource ActionButtonStyle}"/>
                         </WrapPanel>
@@ -135,7 +135,7 @@
                             <Button Content="Эквивалентны?"
                                     Command="{Binding CompareCommand}"
                                     Style="{StaticResource ActionButtonStyle}"/>
-                            <Button Content="Обязательный пример: A -&gt; B и !A | B"
+                            <Button Content="Пресет № 3: (A &amp; B) | (A &amp; !B) против A"
                                     Command="{Binding PresetCompareCommand}"
                                     Style="{StaticResource ActionButtonStyle}"/>
                         </WrapPanel>

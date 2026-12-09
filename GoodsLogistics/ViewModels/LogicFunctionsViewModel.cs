@@ -55,13 +55,36 @@ namespace SortingAggregator.ViewModels
             TruthTableCommand = new RelayCommand(_ => RunNumber());
             DnfCommand = new RelayCommand(_ => RunNumber());
             KnfCommand = new RelayCommand(_ => RunNumber());
+
             FormulaCommand = new RelayCommand(_ => RunFormula());
             CompareCommand = new RelayCommand(_ => Compare());
+
             CopyDnfCommand = new RelayCommand(_ => Copy(Dnf));
             CopyKnfCommand = new RelayCommand(_ => Copy(Knf));
-            PresetNumberCommand = new RelayCommand(_ => { VariableCount = "3"; FunctionNumber = "11"; RunNumber(); });
-            PresetImplicationCommand = new RelayCommand(_ => { Formula = "A -> B"; RunFormula(); });
-            PresetCompareCommand = new RelayCommand(_ => { LeftFormula = "A -> B"; RightFormula = "!A | B"; Compare(); });
+
+            // Пресет № 1: три признака, правило № 11.
+            PresetNumberCommand = new RelayCommand(_ =>
+            {
+                VariableCount = "3";
+                FunctionNumber = "11";
+                RunNumber();
+            });
+
+            // Пресет № 2: (A | B) -> C.
+            PresetImplicationCommand = new RelayCommand(_ =>
+            {
+                Formula = "(A | B) -> C";
+                RunFormula();
+            });
+
+            // Пресет № 3: проверка эквивалентности
+            // (A & B) | (A & !B) и A.
+            PresetCompareCommand = new RelayCommand(_ =>
+            {
+                LeftFormula = "(A & B) | (A & !B)";
+                RightFormula = "A";
+                Compare();
+            });
         }
 
         private void RunNumber()
