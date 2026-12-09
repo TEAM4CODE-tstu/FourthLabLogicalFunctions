@@ -1,5 +1,4 @@
-﻿
-using SortingAggregator.ViewModels;
+﻿using SortingAggregator.ViewModels;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -8,23 +7,28 @@ namespace GoodsLogistics
 {
     public partial class MainWindow : Window
     {
+        private bool _canClose;
 
-        public MainWindow() => InitializeComponent();
+        public MainWindow()
+        {
+            InitializeComponent();
+        }
 
+        private void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            UpdateHelpForSelectedTab();
+        }
 
-        private bool _canClose = false;
-
-        /// <summary>
-        ///  Метод и предупреждение для выхода из приложения чтобы не по крестику
-        /// </summary>
-        /// <param name = "sender" ></ param >
-        //< param name="e"></param>
         private void Window_Closing(object sender, CancelEventArgs e)
         {
             if (!_canClose)
             {
                 e.Cancel = true;
-                MessageBox.Show("Используйте кнопку 'Выход' для корректного закрытия приложения!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    "Используйте кнопку 'Выход' для корректного закрытия приложения!",
+                    "Внимание",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
             }
         }
 
@@ -36,25 +40,35 @@ namespace GoodsLogistics
 
         private void HelpButton_Click(object sender, RoutedEventArgs e)
         {
-            if (this.DataContext is MainViewModel vm)
-            {
-                var helpWindow = new HelpWindow();
+            UpdateHelpForSelectedTab();
 
-                helpWindow.DataContext = vm;
+            if (DataContext is MainViewModel vm)
+            {
+                var helpWindow = new HelpWindow
+                {
+                    Owner = this,
+                    DataContext = vm
+                };
 
                 helpWindow.ShowDialog();
             }
         }
+
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (DataContext is MainViewModel vm)
+            // Событие может приходить от вложенных элементов; обрабатываем только главный TabControl.
+            if (ReferenceEquals(e.Source, sender))
             {
-                var tabControl = sender as TabControl;
-                if (tabControl != null && tabControl.SelectedItem is TabItem selectedTab)
-                {
-                    // Передаем заголовок вкладки в ViewModel
-                    vm.UpdateHelpText(selectedTab.Header.ToString());
-                }
+                UpdateHelpForSelectedTab();
+            }
+        }
+
+        private void UpdateHelpForSelectedTab()
+        {
+            if (DataContext is MainViewModel vm &&
+                MainTabs.SelectedItem is TabItem selectedTab)
+            {
+                vm.UpdateHelpText(selectedTab.Header?.ToString() ?? string.Empty);
             }
         }
     }
