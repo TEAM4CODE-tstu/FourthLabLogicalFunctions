@@ -245,7 +245,7 @@ namespace SortingAggregator.ViewModels
 
             IsInvTrueBefore = true;
             IsInvTrueAfter = true;
-            InvStatusText = "Ожидание запуска...";
+            InvStatusText = "Ожидание запуска конвейера...";
             VariantStatusText = $"t = {ArrayItems.Count}";
             VariantProgress = 100;
 
@@ -269,7 +269,7 @@ namespace SortingAggregator.ViewModels
                 IsRunning = false; // автопрогон останавливается сам
 
                 bool postOk = _verifier != null && _verifier.CheckPostCondition();
-                InvStatusText = postOk ? "Постусловие: ВЫПОЛНЕНО" : "Постусловие: НЕ ВЫПОЛНЕНО";
+                InvStatusText = postOk ? "Постусловие: ВЫПОЛНЕНО " : "Постусловие: НЕ ВЫПОЛНЕНО ";
                 return;
             }
 
@@ -281,9 +281,9 @@ namespace SortingAggregator.ViewModels
             IsInvTrueAfter = result.IsInvariantTrueAfter;
 
             if (result.IsInvariantTrueBefore && result.IsInvariantTrueAfter)
-                InvStatusText = "Инвариант: СОХРАНЕН";
+                InvStatusText = "Инвариант сохранён на шаге ";
             else
-                InvStatusText = "Инвариант: НАРУШЕН!";
+                InvStatusText = "Инвариант нарушен на шаге ";
 
             VariantStatusText = $"t = {result.VariantValue} → {result.VariantValue - 1}";
             if (result.IsVariantDecreasing)

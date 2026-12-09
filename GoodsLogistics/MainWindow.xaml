@@ -185,7 +185,7 @@
             </TabItem>
 
             <!-- Вкладка 3 -->
-            <TabItem Header="Логические функции (ЛР-4)">
+            <TabItem Header="Логические функции">
                 <TabItem.DataContext>
                     <vm:LogicFunctionsViewModel/>
                 </TabItem.DataContext>

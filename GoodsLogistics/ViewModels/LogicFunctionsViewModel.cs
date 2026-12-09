@@ -21,7 +21,9 @@ namespace SortingAggregator.ViewModels
         private string _complexityWarning = "";
         private string _comparisonText = "";
         private string _literalCounts = "";
+
         public ObservableCollection<LogicRow> Rows { get; } = new();
+
         public string VariableCount { get => _variableCount; set => SetProperty(ref _variableCount, value); }
         public string FunctionNumber { get => _functionNumber; set => SetProperty(ref _functionNumber, value); }
         public string Formula { get => _formula; set => SetProperty(ref _formula, value); }
@@ -47,6 +49,7 @@ namespace SortingAggregator.ViewModels
         public RelayCommand PresetCompareCommand { get; }
 
         private LogicResult? _current;
+
         public LogicFunctionsViewModel()
         {
             TruthTableCommand = new RelayCommand(_ => RunNumber());
@@ -66,8 +69,8 @@ namespace SortingAggregator.ViewModels
             try
             {
                 if (!int.TryParse(VariableCount, out int n) || !ulong.TryParse(FunctionNumber, out ulong number))
-                    throw new FormatException("Введите целое число переменных и номер функции.");
-                Show(LogicFunctionEngine.ByNumber(n, number), $"Функция № {number}, переменных: {n}.");
+                    throw new FormatException("Введите целое число признаков партии и номер правила.");
+                Show(LogicFunctionEngine.ByNumber(n, number), $"Правило № {number}, признаков: {n}.");
             }
             catch (Exception ex) { ResultText = "Ошибка: " + ex.Message; }
         }
@@ -77,21 +80,23 @@ namespace SortingAggregator.ViewModels
             try
             {
                 _current = LogicFunctionEngine.ByFormula(Formula);
-                Show(_current, "Формула успешно разобрана и вычислена.");
-                ExpandedFormula = Formula + "  (расширенные связки вычисляются по правилам базиса {!, &, |}: ^ = (A & !B) | (!A & B); -> = !A | B; = = (A & B) | (!A & !B))";
+                Show(_current, "Условие отгрузки успешно разобрано и вычислено.");
+                ExpandedFormula = Formula + " (расширенные связки вычисляются по правилам базиса {!, &, |}: ^ = (A & !B) | (!A & B); -> = !A | B; = = (A & B) | (!A & !B))";
             }
             catch (Exception ex) { ResultText = "Ошибка разбора: " + ex.Message; }
         }
 
         private void Show(LogicResult result, string message)
         {
-            _current = result; Rows.Clear();
+            _current = result;
+            Rows.Clear();
             foreach (var row in result.Rows) Rows.Add(row);
-            Dnf = result.Dnf; Knf = result.Knf;
+            Dnf = result.Dnf;
+            Knf = result.Knf;
             LiteralCounts = $"ДНФ: {result.DnfTerms} конъюнктов, {result.DnfLiterals} литералов. КНФ: {result.KnfTerms} дизъюнктов, {result.KnfLiterals} литералов.";
             ComplexityWarning = result.Variables.Length >= 5
                 ? $"Внимание: {result.Rows.Count} наборов. Число наборов равно 2ⁿ, поэтому сложность быстро растёт."
-                : $"Переменные: {string.Join(", ", result.Variables)}. Всего наборов: {result.Rows.Count}.";
+                : $"Признаки: {string.Join(", ", result.Variables)}. Всего наборов: {result.Rows.Count}.";
             ResultText = message;
         }
 
@@ -103,22 +108,21 @@ namespace SortingAggregator.ViewModels
                 var right = ParseFunctionInput(RightFormula);
                 var comparison = LogicFunctionEngine.Compare(left, right);
                 ComparisonText = comparison.Equivalent
-                    ? "Функции эквивалентны: столбцы истинности совпадают во всех наборах. Контрпример отсутствует."
-                    : $"Функции НЕ эквивалентны. Первое контр-слово: {comparison.Counterexample}; левая функция = {(comparison.LeftValue ? 1 : 0)}, правая функция = {(comparison.RightValue ? 1 : 0)}.";
-                Show(left, "Таблица истинности левого выражения сравнения.");
+                    ? "Правила эквивалентны: столбцы истинности совпадают во всех наборах. Контрпример отсутствует."
+                    : $"Правила НЕ эквивалентны. Первое расхождение на наборе: {comparison.Counterexample}; первое правило = {(comparison.LeftValue ? 1 : 0)}, второе правило = {(comparison.RightValue ? 1 : 0)}.";
+                Show(left, "Таблица истинности первого правила.");
             }
             catch (Exception ex) { ComparisonText = "Ошибка сравнения: " + ex.Message; }
         }
 
         private static LogicResult ParseFunctionInput(string input)
         {
-            // Формат номера в сравнении: #n:номер, например #3:11.
             string value = input.Trim();
             if (value.StartsWith("#", StringComparison.Ordinal))
             {
                 string[] parts = value.Substring(1).Split(':');
                 if (parts.Length != 2 || !int.TryParse(parts[0], out int n) || !ulong.TryParse(parts[1], out ulong number))
-                    throw new FormatException("Номер функции задаётся в формате #n:номер, например #3:11.");
+                    throw new FormatException("Номер правила задаётся в формате #n:номер, например #3:11.");
                 return LogicFunctionEngine.ByNumber(n, number);
             }
             return LogicFunctionEngine.ByFormula(value);
