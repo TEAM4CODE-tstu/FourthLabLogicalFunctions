@@ -1,4 +1,5 @@
-﻿using SortingAggregator.ViewModels;
+﻿
+using SortingAggregator.ViewModels;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -40,6 +41,7 @@ namespace GoodsLogistics
 
         private void HelpButton_Click(object sender, RoutedEventArgs e)
         {
+            // Обновляем справку для выбранной вкладки перед открытием окна.
             UpdateHelpForSelectedTab();
 
             if (DataContext is MainViewModel vm)
@@ -54,13 +56,15 @@ namespace GoodsLogistics
             }
         }
 
-        private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void TabControl_SelectionChanged(
+            object sender,
+            SelectionChangedEventArgs e)
         {
-            // Событие может приходить от вложенных элементов; обрабатываем только главный TabControl.
-            if (ReferenceEquals(e.Source, sender))
-            {
-                UpdateHelpForSelectedTab();
-            }
+            // Игнорируем события вложенных TabControl.
+            if (!ReferenceEquals(e.OriginalSource, sender))
+                return;
+
+            UpdateHelpForSelectedTab();
         }
 
         private void UpdateHelpForSelectedTab()
@@ -68,7 +72,8 @@ namespace GoodsLogistics
             if (DataContext is MainViewModel vm &&
                 MainTabs.SelectedItem is TabItem selectedTab)
             {
-                vm.UpdateHelpText(selectedTab.Header?.ToString() ?? string.Empty);
+                vm.UpdateHelpText(
+                    selectedTab.Header?.ToString() ?? string.Empty);
             }
         }
     }
