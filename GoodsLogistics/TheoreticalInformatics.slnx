@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../DomainClassLibrary/DomainClassLibrary.csproj" />
+  <Project Path="../TestProject/TestProject.csproj" />
+  <Project Path="GoodsLogistics.csproj" />
+</Solution>

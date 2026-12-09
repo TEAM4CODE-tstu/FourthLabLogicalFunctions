@@ -1,0 +1,70 @@
+<UserControl x:Class="GoodsLogistics.Views.LogicFunctionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="LightBlue">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="14">
+            <TextBlock Text="Лабораторная работа №4. Логические функции" FontSize="21" FontWeight="Bold" Margin="0,0,0,10"/>
+            <TextBlock Text="Операторы: ! / not — НЕ; &amp; / and — И; | / or — ИЛИ; ^ — XOR; -&gt; — импликация; = — эквивалентность. Приоритет: !, &amp;, ^, |, -&gt;, =. Скобки задают порядок явно." TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TabControl>
+                <TabItem Header="По номеру">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="Число переменных (1–6):"/>
+                        <TextBox Text="{Binding VariableCount, UpdateSourceTrigger=PropertyChanged}" Width="120" HorizontalAlignment="Left" Margin="0,4,0,8"/>
+                        <TextBlock Text="Номер булевой функции (десятичное число):"/>
+                        <TextBox Text="{Binding FunctionNumber, UpdateSourceTrigger=PropertyChanged}" Width="220" HorizontalAlignment="Left" Margin="0,4,0,8"/>
+                        <TextBlock Text="Наборы упорядочены как двоичные числа от 00…0 до 11…1; первая переменная — старший бит. Бит номера функции с индексом набора задаёт значение функции." TextWrapping="Wrap" Margin="0,0,0,8"/>
+                        <WrapPanel>
+                            <Button Content="Таблица истинности" Command="{Binding TruthTableCommand}" Padding="10,5" Margin="0,0,6,6"/>
+                            <Button Content="ДНФ" Command="{Binding DnfCommand}" Padding="10,5" Margin="0,0,6,6"/>
+                            <Button Content="КНФ" Command="{Binding KnfCommand}" Padding="10,5" Margin="0,0,6,6"/>
+                            <Button Content="Пример из методички (3 переменные, №11)" Command="{Binding PresetNumberCommand}" Padding="10,5" Margin="0,0,6,6"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="По формуле">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="Введите формулу (переменные A, B, C…):"/>
+                        <TextBox Text="{Binding Formula, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,8" Padding="5"/>
+                        <WrapPanel>
+                            <Button Content="Разобрать и вычислить" Command="{Binding FormulaCommand}" Padding="10,5" Margin="0,0,8,6"/>
+                            <Button Content="Пример: A -&gt; B" Command="{Binding PresetImplicationCommand}" Padding="10,5" Margin="0,0,8,6"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding ExpandedFormula}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="Сравнение">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="Введите формулу или номер в формате #n:номер (например, #3:11):" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                        <TextBlock Text="Первая функция:"/>
+                        <TextBox Text="{Binding LeftFormula, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,8" Padding="5"/>
+                        <TextBlock Text="Вторая функция:"/>
+                        <TextBox Text="{Binding RightFormula, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,8" Padding="5"/>
+                        <WrapPanel>
+                            <Button Content="Эквивалентны?" Command="{Binding CompareCommand}" Padding="10,5" Margin="0,0,8,6"/>
+                            <Button Content="Обязательный пример: A -&gt; B и !A | B" Command="{Binding PresetCompareCommand}" Padding="10,5" Margin="0,0,8,6"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding ComparisonText}" TextWrapping="Wrap" FontWeight="Bold" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </TabItem>
+            </TabControl>
+            <TextBlock Text="{Binding ResultText}" FontWeight="Bold" Margin="0,12,0,6" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding ComplexityWarning}" Foreground="DarkRed" TextWrapping="Wrap" Margin="0,0,0,8"/>
+            <TextBlock Text="Таблица истинности" FontSize="16" FontWeight="Bold"/>
+            <DataGrid ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" Height="190" Margin="0,5,0,10">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="№ набора" Binding="{Binding Index}" Width="90"/>
+                    <DataGridTextColumn Header="Набор переменных (A…)" Binding="{Binding Input}" Width="*"/>
+                    <DataGridTextColumn Header="f" Binding="{Binding Output}" Width="70"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Text="Совершенная ДНФ" FontSize="16" FontWeight="Bold"/>
+            <TextBox Text="{Binding Dnf}" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="48" Margin="0,4,0,4"/>
+            <Button Content="Скопировать ДНФ в буфер" Command="{Binding CopyDnfCommand}" HorizontalAlignment="Left" Padding="10,5" Margin="0,0,0,10"/>
+            <TextBlock Text="Совершенная КНФ" FontSize="16" FontWeight="Bold"/>
+            <TextBox Text="{Binding Knf}" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="48" Margin="0,4,0,4"/>
+            <Button Content="Скопировать КНФ в буфер" Command="{Binding CopyKnfCommand}" HorizontalAlignment="Left" Padding="10,5" Margin="0,0,0,10"/>
+            <TextBlock Text="{Binding LiteralCounts}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
