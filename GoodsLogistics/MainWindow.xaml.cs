@@ -38,15 +38,27 @@ namespace GoodsLogistics
         {
             if (this.DataContext is MainViewModel vm)
             {
-                var helpWindow = new HelpWindow();
+                // Перед открытием справки обновляем инструкцию для активной основной вкладки.
+                if (MainTabs.SelectedItem is TabItem selectedTab)
+                {
+                    vm.UpdateHelpText(selectedTab.Header?.ToString() ?? string.Empty);
+                }
 
-                helpWindow.DataContext = vm;
+                var helpWindow = new HelpWindow
+                {
+                    DataContext = vm,
+                    Owner = this
+                };
 
                 helpWindow.ShowDialog();
             }
         }
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            // Игнорируем события вложенных TabControl (например, внутри вкладки логических функций).
+            if (!ReferenceEquals(e.OriginalSource, sender))
+                return;
+
             if (DataContext is MainViewModel vm)
             {
                 var tabControl = sender as TabControl;
